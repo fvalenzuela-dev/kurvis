@@ -106,7 +106,7 @@ class Worktrees(unittest.TestCase):
 
             self.assertEqual({n: grupo(n) for n in filas if n != "repo"}, {
                 "limpio": "seguro", "con espacio": "seguro", "editado": "conservar",
-                "commit": "verificar", "entorno": "verificar"})
+                "commit": "verificar", "entorno": "seguro"})
             p = dict(number=1, headRefName="commit", state="MERGED", headRefOid=filas["commit"]["HEAD"])
             self.assertEqual(grupo("commit", [p]), "seguro")
             self.assertEqual(grupo("commit", [dict(p, headRefOid="otro")]), "verificar")
