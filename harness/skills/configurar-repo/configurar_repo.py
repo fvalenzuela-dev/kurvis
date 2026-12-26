@@ -51,10 +51,10 @@ def regla_deseada(actual=None):
         reglas.setdefault(tipo, {"type": tipo})
     pr = reglas.get("pull_request", {}).get("parameters") or {
         "required_approving_review_count": 0, "dismiss_stale_reviews_on_push": False,
-        "require_code_owner_review": False, "require_last_push_approval": False,
-        "required_review_thread_resolution": False}
+        "require_code_owner_review": False, "require_last_push_approval": False}
     metodos = [m for m in pr.get("allowed_merge_methods", METODOS) if m != "rebase"] or METODOS
-    reglas["pull_request"] = {"type": "pull_request", "parameters": dict(pr, allowed_merge_methods=metodos)}
+    reglas["pull_request"] = {"type": "pull_request", "parameters": dict(
+        pr, allowed_merge_methods=metodos, required_review_thread_resolution=True)}
     ramas = ((actual or {}).get("conditions") or {}).get("ref_name") or {}
     incluye = ramas.get("include", [])
     return {"name": REGLA, "target": "branch", "enforcement": "active", "bypass_actors": [],
@@ -95,7 +95,7 @@ def mostrar(datos, faltan):
         print("[cambiar] {}: {} -> {}".format(texto, datos[campo], valor) if campo in faltan
               else "[ok] {}: {}".format(texto, datos[campo]))
     rama = (datos["defaultBranchRef"] or {}).get("name", "principal")
-    print("[{}] proteger {}: solo por PR, sin push forzado ni borrado".format("cambiar" if "regla" in faltan else "ok", rama))
+    print("[{}] proteger {}: solo por PR, comentarios resueltos, sin push forzado ni borrado".format("cambiar" if "regla" in faltan else "ok", rama))
     if datos["sin_reglas"]:
         print("aviso: no pude leer las reglas: " + datos["sin_reglas"])
     if datos["otras"]:

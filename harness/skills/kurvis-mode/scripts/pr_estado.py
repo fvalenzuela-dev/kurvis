@@ -4,6 +4,7 @@
   pr_estado.py                    tus PR y MR abiertos y los que esperan tu revisión
   pr_estado.py 58 [--repo o/r]    un PR o MR del repo actual (también acepta su URL)
   pr_estado.py 58 --esperar       espera mientras lo único pendiente sea la CI
+  pr_estado.py 58 --vigilar       avisa y termina cuando hay algo nuevo: comentarios, CI fallando, fusión
   --json                          salida para procesar
 
 Servidor de GitLab: el del remoto del repo, KURVIS_GITLAB_HOST o el configurado en `glab`.
@@ -23,6 +24,7 @@ from urllib.parse import quote, urlencode
 CAMPOS = """
 number title url state isDraft mergeable mergeStateStatus reviewDecision headRefName
 repository { nameWithOwner }
+comments { totalCount } reviews { totalCount }
 reviewThreads(first: 100) { pageInfo { hasNextPage } nodes { isResolved } }
 commits(last: 1) { nodes { commit { statusCheckRollup { state
   contexts(first: 100) { nodes { __typename
@@ -156,6 +158,17 @@ def evaluar_mr(mr, hilos):
     return {"turno": turno, "motivos": motivos}
 
 
+def novedad(base, fila):
+    """Por qué dejar de vigilar, o None. Que la CI empiece o pase bien no es novedad."""
+    if fila["turno"] in ("tuyo", "terminado"):
+        return "; ".join(fila["motivos"])
+    if fila["actividad"] != base["actividad"]:
+        return "cambiaron los comentarios o las revisiones"
+    if "ci" not in (base["turno"], fila["turno"]) and fila["turno"] != base["turno"]:
+        return "el turno pasó de {} a {}".format(base["turno"], fila["turno"])
+    return None
+
+
 def contar_hilos(host, base):
     total, pagina = 0, 1
     while True:
@@ -174,7 +187,7 @@ def un_mr(host, proyecto, numero, rol="pedido"):
     mr = gitlab(host, base)
     hilos = contar_hilos(host, base) if mr["state"] == "opened" else 0
     return dict(evaluar_mr(mr, hilos), rol=rol, repo=mr["references"]["full"].rsplit("!", 1)[0], numero=numero,
-                titulo=mr["title"], url=mr["web_url"], rama=mr["source_branch"])
+                titulo=mr["title"], url=mr["web_url"], rama=mr["source_branch"], actividad=mr.get("user_notes_count", 0))
 
 
 def todos_mr():
@@ -192,7 +205,8 @@ def todos_mr():
 
 def resumen(pr, rol):
     return dict(evaluar(pr), rol=rol, repo=pr["repository"]["nameWithOwner"], numero=pr["number"],
-                titulo=pr["title"], url=pr["url"], rama=pr["headRefName"])
+                titulo=pr["title"], url=pr["url"], rama=pr["headRefName"],
+                actividad=pr["comments"]["totalCount"] + pr["reviews"]["totalCount"])
 
 
 def uno(repo, numero):
@@ -230,14 +244,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("pr", nargs="?")
     p.add_argument("--repo", help="dueño/repo; por defecto, el de la carpeta actual")
-    p.add_argument("--esperar", action="store_true")
+    modo = p.add_mutually_exclusive_group()
+    modo.add_argument("--esperar", action="store_true")
+    modo.add_argument("--vigilar", action="store_true")
     p.add_argument("--intervalo", type=int, default=60, help="segundos entre consultas")
-    p.add_argument("--maximo", type=int, default=1800, help="segundos de espera total")
+    p.add_argument("--maximo", type=int, help="segundos de espera total; por defecto, 30 minutos, u 8 horas con --vigilar")
     p.add_argument("--json", action="store_true")
     a = p.parse_args()
     if a.pr is None:
-        if a.esperar:
-            p.error("--esperar necesita un PR")
+        if a.esperar or a.vigilar:
+            p.error("--esperar y --vigilar necesitan un PR")
         filas, fallas = [], 0
         for nombre, consulta in (("GitHub", todos), ("GitLab", todos_mr)):
             try:
@@ -261,16 +277,26 @@ def main():
     else:
         p.error("PR o MR no reconocido: " + a.pr)
     es_gitlab = "/-/merge_requests/" in a.pr or host != "github.com"
-    limite, errores = time.monotonic() + a.maximo, 0
+    maximo = a.maximo if a.maximo is not None else 28800 if a.vigilar else 1800
+    limite, errores, base = time.monotonic() + maximo, 0, None
     while True:
         try:
             fila, errores = (un_mr(host, repo, numero) if es_gitlab else uno(repo, numero)), 0
         except ErrorForja:
             errores += 1
-            if not a.esperar or errores >= 5:
+            if not (a.esperar or a.vigilar) or errores >= (30 if base else 5):
                 raise
             fila = None
-        if fila and (not a.esperar or fila["turno"] != "ci"):
+        if fila and a.vigilar:
+            base = base or fila
+            aviso = novedad(base, fila)
+            if aviso:
+                print("novedad: " + aviso)
+                mostrar([fila], a.json)
+                return 0
+            if base["turno"] == "ci":
+                base = dict(base, turno=fila["turno"])
+        elif fila and (not a.esperar or fila["turno"] != "ci"):
             mostrar([fila], a.json)
             return 0
         if time.monotonic() + a.intervalo > limite:

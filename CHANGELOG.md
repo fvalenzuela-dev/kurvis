@@ -6,6 +6,13 @@ Una sola versión para todas las skills. La vigente está en `harness/.claude-pl
 - **Segundo número** (0.**2**.0): algo nuevo, como un playbook, un principio, una skill o un script.
 - **Primer número** (**1**.0.0): cambia la forma de usarlo o los límites de autonomía. La 1.0.0 llega cuando esté probado en el día a día.
 
+## 0.4.0 (2026-12-26)
+
+- `sin-comentarios`: un revisor que no escribió el código borra los comentarios que sobran, y se corrige el código que los necesitaba.
+- `abrir-pr` la usa antes de abrir cada PR o MR que incluya código.
+- `configurar-repo` exige resolver los comentarios de revisión antes de fusionar.
+- `pr_estado.py --vigilar` avisa cuando llega algo nuevo a un PR o MR. `cuidar-pr` lo deja corriendo mientras la sesión siga abierta.
+
 ## 0.3.0 (2026-12-26)
 
 - TDD opcional: `referencias/tdd.md` dice cuándo partir por una prueba que falla y cuándo omitirla. Lo usan `corregir` y `construir`.

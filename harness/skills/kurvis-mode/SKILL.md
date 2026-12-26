@@ -42,6 +42,7 @@ Las rutas `playbooks/`, `referencias/`, `scripts/` y `../` parten de `${CLAUDE_S
 | llevar sus PR hasta que se puedan fusionar, o responder comentarios | `playbooks/cuidar-pr.md` |
 | ordenar worktrees o recuperar espacio | `playbooks/limpiar-worktrees.md` |
 | continuar algo que quedó a medias | skill `retomar`, y luego el playbook que calce |
+| quitar los comentarios que sobran en el código | `../sin-comentarios/SKILL.md` (léela como archivo: no se carga con la herramienta Skill) |
 | configurar o proteger un repo de GitHub | `../configurar-repo/SKILL.md` (léela como archivo: no se carga con la herramienta Skill) |
 | agregar o mejorar una skill, un playbook o un principio de Kurvis | `playbooks/mejorar-kurvis.md` |
 | otra cosa | `playbooks/sin-receta.md` |

@@ -29,6 +29,13 @@ class Configurar(unittest.TestCase):
             with self.subTest(cambio):
                 self.assertEqual(c.pendientes(dict(LISTO, regla=dict(c.regla_deseada(), **cambio))), ["regla"])
 
+    def test_exige_resolver_comentarios(self):
+        actual = c.regla_deseada()
+        actual["rules"][2]["parameters"]["required_review_thread_resolution"] = False
+        self.assertEqual(c.pendientes(dict(LISTO, regla=actual)), ["regla"])
+        nueva = {r["type"]: r for r in c.regla_deseada(actual)["rules"]}
+        self.assertTrue(nueva["pull_request"]["parameters"]["required_review_thread_resolution"])
+
     def test_conserva_reglas_adicionales(self):
         actual = c.regla_deseada()
         actual["rules"].append({"type": "required_status_checks", "parameters": {"x": 1}})
