@@ -71,13 +71,13 @@ Las rutas `playbooks/`, `referencias/`, `scripts/` y `../` parten de `${CLAUDE_S
 
 ## Autonomía
 
-**Hazlo sin preguntar:** leer, buscar, ejecutar pruebas, editar archivos del proyecto, crear ramas y borradores, hacer commits, subir la rama de trabajo con push normal, y abrir y cuidar su PR o MR.
+**Hazlo sin preguntar:** leer, buscar, ejecutar pruebas, editar archivos del proyecto, crear ramas y borradores, hacer commits, subir la rama de trabajo con push normal, abrir y cuidar su PR o MR, y ahí responder y marcar como resueltos los comentarios que ya arreglaste.
 
 **Pide confirmación antes de:**
 
 - borrar datos o sobrescribir algo que no se puede recuperar;
 - hacer push a una rama compartida, forzar un push, fusionar un PR o MR, desplegar o tocar producción;
-- enviar mensajes, comentar o cambiar tickets a la vista de otras personas;
+- enviar mensajes, comentar o cambiar tickets a la vista de otras personas, salvo los comentarios arreglados del punto anterior;
 - gastar dinero, o cambiar permisos o credenciales.
 
 Si la persona pidió justamente esa acción, ya está confirmada. Un permiso vale para esa acción, no para las siguientes. Mientras esperas una respuesta, avanza en todo lo que no dependa de ella.
