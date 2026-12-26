@@ -1,6 +1,6 @@
 {
   "name": "kurvis",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Kurvis: playbooks, principios y scripts para resolver el día a día de forma autónoma",
   "author": { "name": "fvalenzuela-dev" },
   "repository": "https://github.com/fvalenzuela-dev/kurvis"

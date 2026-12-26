@@ -1,6 +1,8 @@
 ---
 name: principio-probar-de-verdad
-description: "Principio de Kurvis: probar de verdad. Usar cuando estás por decir «listo»."
+description: "Se usa solo desde kurvis-mode. Principio: probar de verdad. Usar cuando estás por decir «listo»."
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # Probar de verdad

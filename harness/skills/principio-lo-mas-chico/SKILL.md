@@ -1,6 +1,8 @@
 ---
 name: principio-lo-mas-chico
-description: "Principio de Kurvis: lo más chico que resuelve. Usar cuando decides el tamaño de un cambio o te tienta agregar algo extra."
+description: "Se usa solo desde kurvis-mode. Principio: lo más chico que resuelve. Usar cuando decides el tamaño de un cambio o te tienta agregar algo extra."
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # Lo más chico que resuelve

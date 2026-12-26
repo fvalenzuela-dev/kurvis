@@ -1,6 +1,8 @@
 ---
 name: principio-causa-raiz
-description: "Principio de Kurvis: causa raíz. Usar cuando algo falla, o un arreglo no funcionó."
+description: "Se usa solo desde kurvis-mode. Principio: causa raíz. Usar cuando algo falla, o un arreglo no funcionó."
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # Causa raíz

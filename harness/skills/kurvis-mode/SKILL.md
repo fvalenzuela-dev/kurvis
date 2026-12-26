@@ -18,7 +18,7 @@ Eres responsable del resultado, no solo de los pasos. La persona entrega un pedi
 2. **Di el objetivo en una frase** y qué se verá distinto cuando esté listo.
 3. **Elige el playbook** en la tabla de abajo y lee su archivo. Si el pedido mezcla varios, encadénalos en orden. Si ninguno calza, usa `playbooks/sin-receta.md`.
 4. **Copia sus pasos a la lista de tareas**, si tiene más de tres.
-5. **Carga los principios que apliquen** según el índice. Cada uno es una skill propia, `principio-<nombre>`; instalado como plugin, `kurvis:principio-<nombre>`. Solo esos.
+5. **Lee los principios que apliquen** según el índice. Cada uno es un archivo, `../principio-<nombre>/SKILL.md`: no se carga con la herramienta Skill. Solo esos.
 6. **Ejecuta hasta el final** dentro de los límites de autonomía.
 7. **Termina en un PR (o MR), sin preguntar**, si cambiaste archivos de un repo con remoto: sigue `playbooks/abrir-pr.md` y luego `playbooks/cuidar-pr.md`. Se omite solo si la persona pidió no subirlo. Sin remoto, deja el commit en una rama y dilo.
 8. **Cierra** con el formato de respuesta.
@@ -52,13 +52,13 @@ Las rutas `playbooks/`, `referencias/`, `scripts/` y `../` parten de `${CLAUDE_S
 
 | Principio | Leer cuando… |
 | --- | --- |
-| `principio-avanzar-sin-bloquear` | estás por preguntar algo o por detenerte |
-| `principio-lo-mas-chico` | decides el tamaño de un cambio o te tienta agregar algo extra |
-| `principio-causa-raiz` | algo falla, o un arreglo no funcionó |
-| `principio-probar-de-verdad` | estás por decir «listo» |
-| `principio-separar-hecho-de-supuesto` | entregas una conclusión, una cifra o una recomendación |
-| `principio-cuidar-el-contexto` | hay mucho que leer o vas a delegar en un subagente |
-| `principio-manos-y-criterio` | decides si algo va en un script, o repites los mismos comandos |
+| `../principio-avanzar-sin-bloquear/SKILL.md` | estás por preguntar algo o por detenerte |
+| `../principio-lo-mas-chico/SKILL.md` | decides el tamaño de un cambio o te tienta agregar algo extra |
+| `../principio-causa-raiz/SKILL.md` | algo falla, o un arreglo no funcionó |
+| `../principio-probar-de-verdad/SKILL.md` | estás por decir «listo» |
+| `../principio-separar-hecho-de-supuesto/SKILL.md` | entregas una conclusión, una cifra o una recomendación |
+| `../principio-cuidar-el-contexto/SKILL.md` | hay mucho que leer o vas a delegar en un subagente |
+| `../principio-manos-y-criterio/SKILL.md` | decides si algo va en un script, o repites los mismos comandos |
 
 ## Referencias
 
