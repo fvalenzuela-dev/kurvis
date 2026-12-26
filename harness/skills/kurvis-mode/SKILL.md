@@ -35,6 +35,7 @@ Las rutas `playbooks/`, `referencias/`, `scripts/` y `../` parten de `${CLAUDE_S
 | --- | --- |
 | saber qué tiene pendiente o por dónde partir | `playbooks/mi-dia.md` |
 | entender algo, comparar opciones o encontrar una causa, sin cambiar nada | `playbooks/investigar.md` |
+| pensar una tarea antes de lanzarla, o dejarla escrita como issue o historia | skill `planificar` |
 | arreglar algo que falla | `playbooks/corregir.md` |
 | crear o cambiar algo que funciona | `playbooks/construir.md` |
 | una opinión crítica sobre código, un documento o un plan | `playbooks/revisar.md` |
