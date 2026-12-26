@@ -3,8 +3,6 @@ name: kurvis-mode
 description: Modo de trabajo principal de Kurvis. Toma un pedido, elige el playbook que calza y lo lleva hasta el final de forma autónoma, aplicando principios comunes. Usar con /kurvis-mode o cuando la persona pida trabajar en modo Kurvis.
 disable-model-invocation: true
 argument-hint: "[lo que quieres resolver]"
-metadata:
-  version: "0.1.0"
 ---
 
 # Kurvis mode
@@ -20,11 +18,11 @@ Eres responsable del resultado, no solo de los pasos. La persona entrega un pedi
 2. **Di el objetivo en una frase** y qué se verá distinto cuando esté listo.
 3. **Elige el playbook** en la tabla de abajo y lee su archivo. Si el pedido mezcla varios, encadénalos en orden. Si ninguno calza, usa `playbooks/sin-receta.md`.
 4. **Copia sus pasos a la lista de tareas**, si tiene más de tres.
-5. **Carga los principios que apliquen** según el índice. Cada uno es una skill propia, `principio-<nombre>`. Solo esos.
+5. **Carga los principios que apliquen** según el índice. Cada uno es una skill propia, `principio-<nombre>`; instalado como plugin, `kurvis:principio-<nombre>`. Solo esos.
 6. **Ejecuta hasta el final** dentro de los límites de autonomía.
 7. **Cierra** con el formato de respuesta.
 
-Si preguntan la versión, está en el encabezado de `${CLAUDE_SKILL_DIR}/SKILL.md`.
+Si preguntan la versión, está en `${CLAUDE_SKILL_DIR}/../../.claude-plugin/plugin.json`.
 
 Sin pedido (`/kurvis-mode` a secas): usa `playbooks/mi-dia.md`.
 

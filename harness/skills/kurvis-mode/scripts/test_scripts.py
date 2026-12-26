@@ -1,4 +1,5 @@
 """python3 -m unittest discover -s <esta carpeta>"""
+import json
 import os
 import re
 import shutil
@@ -71,9 +72,9 @@ class TurnosMr(unittest.TestCase):
 
 class Version(unittest.TestCase):
     def test_coincide_con_el_changelog(self):
-        skill = Path(__file__).resolve().parents[1]
-        version = re.search(r'^  version: "(.+)"$', (skill / "SKILL.md").read_text(encoding="utf-8"), re.M)[1]
-        cambios = (skill.parents[2] / "CHANGELOG.md").read_text(encoding="utf-8")
+        plugin = Path(__file__).resolve().parents[3]
+        version = json.loads((plugin / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
+        cambios = (plugin.parent / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertEqual(version, re.search(r"^## (\S+)", cambios, re.M)[1])
 
 
