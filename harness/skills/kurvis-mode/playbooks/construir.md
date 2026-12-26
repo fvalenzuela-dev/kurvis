@@ -6,7 +6,7 @@ Objetivo: algo nuevo o distinto funcionando, probado como lo usaría una persona
 2. **Mira cómo se hace hoy** en el proyecto: convenciones, piezas reutilizables y quién usa lo que vas a tocar.
 3. **Decide los datos y los límites** antes que la lógica: qué entra, qué sale, qué puede fallar.
 4. **Si hay dos caminos razonables**, prueba rápido el más dudoso y elige. Pregunta solo si la elección es de negocio o de gusto.
-5. **Construye en partes** que se puedan comprobar por separado, y comprueba cada una antes de seguir.
+5. **Construye en partes** que se puedan comprobar por separado, y comprueba cada una antes de seguir. Si la persona pidió TDD, sigue `referencias/tdd.md`.
 6. **Prueba el resultado completo** contra las condiciones del paso 1, con al menos un caso de error.
 7. **Relee el cambio entero** y quita lo que sobra.
 
