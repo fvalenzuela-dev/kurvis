@@ -9,6 +9,7 @@ Una sola versión para todas las skills. La vigente está en `harness/.claude-pl
 ## 0.3.0 (2026-12-26)
 
 - TDD opcional: `referencias/tdd.md` dice cuándo partir por una prueba que falla y cuándo omitirla. Lo usan `corregir` y `construir`.
+- Todo cambio en un repo con remoto termina en un PR o MR abierto y seguido hasta que solo falte una persona, sin pedir permiso. Fusionar sigue requiriendo confirmación.
 
 ## 0.2.1 (2026-12-26)
 

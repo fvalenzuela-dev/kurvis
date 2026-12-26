@@ -10,7 +10,7 @@ Objetivo: un PR que otra persona pueda entender en un minuto y revisar sin hacer
 4. **Corre las comprobaciones del proyecto** que la CI va a correr.
 5. **Haz commits que se entiendan solos**, uno por idea, con el estilo de `git log` del repo.
 6. **Escribe el PR.** Usa la plantilla del repo si existe. Si no: por qué, qué cambió, cómo se probó y qué riesgo tiene. Menos de 40 líneas.
-7. **Sube la rama y abre el PR.** Pedir un PR autoriza ambas cosas, no fusionarlo.
-8. **Consulta su estado** con `scripts/pr_estado.py <número>`.
+7. **Sube la rama y abre el PR.** No pidas permiso para esto; fusionarlo sí lo requiere.
+8. **Sigue con `cuidar-pr.md`** hasta que el turno sea `listo` u `otros`.
 
-**Respuesta:** el enlace, qué incluye, qué comprobaste y qué quedó fuera. Ofrece seguirlo con `cuidar-pr`.
+**Respuesta:** el enlace, qué incluye, qué comprobaste, qué quedó fuera y de quién es el turno.

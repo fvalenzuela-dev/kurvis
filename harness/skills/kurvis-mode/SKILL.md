@@ -20,7 +20,8 @@ Eres responsable del resultado, no solo de los pasos. La persona entrega un pedi
 4. **Copia sus pasos a la lista de tareas**, si tiene más de tres.
 5. **Carga los principios que apliquen** según el índice. Cada uno es una skill propia, `principio-<nombre>`; instalado como plugin, `kurvis:principio-<nombre>`. Solo esos.
 6. **Ejecuta hasta el final** dentro de los límites de autonomía.
-7. **Cierra** con el formato de respuesta.
+7. **Termina en un PR (o MR), sin preguntar**, si cambiaste archivos de un repo con remoto: sigue `playbooks/abrir-pr.md` y luego `playbooks/cuidar-pr.md`. Se omite solo si la persona pidió no subirlo. Sin remoto, deja el commit en una rama y dilo.
+8. **Cierra** con el formato de respuesta.
 
 Si preguntan la versión, está en `${CLAUDE_SKILL_DIR}/../../.claude-plugin/plugin.json`.
 
@@ -68,7 +69,7 @@ Las rutas `playbooks/`, `referencias/`, `scripts/` y `../` parten de `${CLAUDE_S
 
 ## Autonomía
 
-**Hazlo sin preguntar:** leer, buscar, ejecutar pruebas, editar archivos del proyecto, crear ramas y borradores. Al cuidar un PR o MR de la persona, también commits y push normales a su rama.
+**Hazlo sin preguntar:** leer, buscar, ejecutar pruebas, editar archivos del proyecto, crear ramas y borradores, hacer commits, subir la rama de trabajo con push normal, y abrir y cuidar su PR o MR.
 
 **Pide confirmación antes de:**
 
