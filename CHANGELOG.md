@@ -6,6 +6,10 @@ Una sola versión para todas las skills. La vigente está en `harness/.claude-pl
 - **Segundo número** (0.**2**.0): algo nuevo, como un playbook, un principio, una skill o un script.
 - **Primer número** (**1**.0.0): cambia la forma de usarlo o los límites de autonomía. La 1.0.0 llega cuando esté probado en el día a día.
 
+## 0.6.0 (2026-12-26)
+
+- Al arreglar un comentario de un PR o MR, Kurvis responde con el commit y lo marca como resuelto, sin pedir permiso. Los que descarta o no tiene claros siguen abiertos hasta que la persona confirme.
+
 ## 0.5.0 (2026-12-26)
 
 - `planificar`: piensa una tarea antes de lanzarla. Mira lo que ya existe, pregunta de a una y deja un plan corto como issue, historia en Jira o en la conversación. Se usa solo desde Kurvis.
