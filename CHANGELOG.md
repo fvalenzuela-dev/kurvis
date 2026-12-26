@@ -6,6 +6,10 @@ Una sola versión para todas las skills. La vigente está en `harness/.claude-pl
 - **Segundo número** (0.**2**.0): algo nuevo, como un playbook, un principio, una skill o un script.
 - **Primer número** (**1**.0.0): cambia la forma de usarlo o los límites de autonomía. La 1.0.0 llega cuando esté probado en el día a día.
 
+## 0.2.1 (2026-12-26)
+
+- La auditoría de worktrees ya no avisa por los `.env`: lo que git ignora se considera desechable.
+
 ## 0.2.0 (2026-12-26)
 
 - Kurvis se instala como plugin de Claude Code y se actualiza desde `main`.

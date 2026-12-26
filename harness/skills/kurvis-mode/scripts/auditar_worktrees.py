@@ -3,7 +3,7 @@
 
   auditar_worktrees.py [repo] [--base origin/main]
 
-  seguro     limpio y ya integrado
+  seguro     limpio y ya integrado; lo que git ignora (.env, bases locales) se considera desechable
   verificar  podría perderse algo o estar en uso
   conservar  cambios sin commit, PR abierto, bloqueado o en uso ahora
 """
@@ -85,19 +85,16 @@ def clasificar(d, repo, base, lista_prs):
         conservar.append("bloqueado")
     if Path.cwd() == Path(ruta) or Path(ruta) in Path.cwd().parents:
         conservar.append("es la carpeta actual")
-    estado = git(ruta, "status", "--porcelain", "--ignored")
+    estado = git(ruta, "status", "--porcelain")
     if estado is None:
         return "verificar", ["git no pudo leer su estado"]
     lineas = estado.splitlines()
-    seguidos = [l for l in lineas if l[:2] not in ("??", "!!")]
+    seguidos = [l for l in lineas if l[:2] != "??"]
     nuevos = [l[3:] for l in lineas if l[:2] == "??"]
-    entorno = [l[3:] for l in lineas if l[:2] == "!!" and os.path.basename(l[3:].rstrip("/")).startswith(".env")]
     if seguidos:
         conservar.append("{} archivo(s) con cambios sin commit".format(len(seguidos)))
     if nuevos:
         verificar.append("sin seguimiento: " + ", ".join(nuevos[:3]) + (" y más" if len(nuevos) > 3 else ""))
-    if entorno:
-        verificar.append("archivos ignorados que se perderían: " + ", ".join(entorno))
     rama = d.get("branch", "").replace("refs/heads/", "", 1)
     de_rama = [p for p in lista_prs or [] if rama and p["headRefName"] == rama]
     for p in de_rama:
