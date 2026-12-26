@@ -8,11 +8,11 @@ Skills personales para resolver el día a día de forma autónoma. Todo se escri
 
 - `harness/skills/kurvis-mode/`: skill principal, con sus `playbooks/`, `referencias/` y `scripts/`.
 - `harness/skills/principio-*/`: un principio por skill, al mismo nivel que `kurvis-mode`.
-- `harness/skills/<otra>/`: capacidades útiles por sí solas, como `retomar`.
+- `harness/skills/<otra>/`: capacidades útiles por sí solas, como `retomar`. Las que llevan `disable-model-invocation: true` y `user-invocable: false`, como `configurar-repo`, se usan solo desde `/kurvis-mode`.
 - `.claude/skills`: enlace a `harness/skills`. Edita siempre en `harness/`.
 
 ## Al cambiar algo
 
 - Sigue `harness/skills/kurvis-mode/playbooks/mejorar-kurvis.md`.
 - Todo playbook, principio o referencia nuevo va también en las tablas de `kurvis-mode/SKILL.md`.
-- Si tocas un script: `python3 -m unittest discover -s harness/skills/kurvis-mode/scripts`. Deben funcionar con Python 3.9 y sin dependencias.
+- Si tocas un script: `python3 -m unittest discover -s <carpeta del script>`. Deben funcionar con Python 3.9 y sin dependencias.

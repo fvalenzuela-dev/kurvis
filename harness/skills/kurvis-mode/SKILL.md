@@ -24,7 +24,7 @@ Eres responsable del resultado, no solo de los pasos. La persona entrega un pedi
 
 Sin pedido (`/kurvis-mode` a secas): usa `playbooks/mi-dia.md`.
 
-Las rutas `playbooks/`, `referencias/` y `scripts/` parten de `${CLAUDE_SKILL_DIR}`, también cuando aparecen dentro de un playbook.
+Las rutas `playbooks/`, `referencias/`, `scripts/` y `../` parten de `${CLAUDE_SKILL_DIR}`, también cuando aparecen dentro de un playbook.
 
 ## Playbooks
 
@@ -39,6 +39,7 @@ Las rutas `playbooks/`, `referencias/` y `scripts/` parten de `${CLAUDE_SKILL_DI
 | llevar sus PR hasta que se puedan fusionar, o responder comentarios | `playbooks/cuidar-pr.md` |
 | ordenar worktrees o recuperar espacio | `playbooks/limpiar-worktrees.md` |
 | continuar algo que quedó a medias | skill `retomar`, y luego el playbook que calce |
+| configurar o proteger un repo de GitHub | `../configurar-repo/SKILL.md` (léela como archivo: no se carga con la herramienta Skill) |
 | agregar o mejorar una skill, un playbook o un principio de Kurvis | `playbooks/mejorar-kurvis.md` |
 | otra cosa | `playbooks/sin-receta.md` |
 
@@ -52,6 +53,7 @@ Las rutas `playbooks/`, `referencias/` y `scripts/` parten de `${CLAUDE_SKILL_DI
 | `principio-probar-de-verdad` | estás por decir «listo» |
 | `principio-separar-hecho-de-supuesto` | entregas una conclusión, una cifra o una recomendación |
 | `principio-cuidar-el-contexto` | hay mucho que leer o vas a delegar en un subagente |
+| `principio-manos-y-criterio` | decides si algo va en un script, o repites los mismos comandos |
 
 ## Referencias
 

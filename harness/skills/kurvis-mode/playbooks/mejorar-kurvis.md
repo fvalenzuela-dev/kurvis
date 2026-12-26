@@ -6,8 +6,9 @@ Objetivo: que Kurvis resuelva mejor un caso real, sin crecer de más.
 2. **Elige dónde va:**
    - pasos para un tipo de pedido → playbook;
    - criterio que sirve en varios playbooks → principio, como skill propia `principio-<nombre>` junto a `kurvis-mode`;
+   - capacidad con sus propios scripts que solo debe usarse desde Kurvis → skill junto a `kurvis-mode` con `disable-model-invocation: true` y `user-invocable: false`;
    - capacidad útil por sí sola, fuera de `kurvis-mode` → otra skill;
-   - algo que debe ocurrir siempre → hook o script, no texto.
+   - algo que debe ocurrir siempre → hook o script, no texto. Decide con `principio-manos-y-criterio`.
 3. **Intenta primero editar o borrar** algo existente.
 4. **Escribe corto:** un objetivo, pasos con verbo y el formato de respuesta. Cada línea debe cambiar lo que haría el agente sin ella.
 5. **Actualiza las tablas** de `SKILL.md`. Un archivo que no está en la tabla no se usa.
