@@ -12,6 +12,6 @@ Objetivo: un PR que otra persona pueda entender en un minuto y revisar sin hacer
 6. **Haz commits que se entiendan solos**, uno por idea, con el estilo de `git log` del repo.
 7. **Escribe el PR.** Usa la plantilla del repo si existe. Si no: por qué, qué cambió, cómo se probó y qué riesgo tiene. Menos de 40 líneas.
 8. **Sube la rama y abre el PR.** No pidas permiso para esto; fusionarlo sí lo requiere.
-9. **Sigue con `cuidar-pr.md`** hasta que el turno sea `listo` u `otros`.
+9. **Sigue con `cuidar-pr.md`** hasta que el turno sea `listo` u `otros`, y déjalo vigilado.
 
 **Respuesta:** el enlace, qué incluye, qué comprobaste, qué quedó fuera y de quién es el turno.

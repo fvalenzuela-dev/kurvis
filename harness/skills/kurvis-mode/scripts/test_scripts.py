@@ -7,8 +7,10 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import auditar_worktrees as aw
+import pr_estado
 from pr_estado import evaluar, evaluar_mr, leer_remoto
 
 
@@ -68,6 +70,32 @@ class TurnosMr(unittest.TestCase):
         }.items():
             with self.subTest(url):
                 self.assertEqual(leer_remoto(url), esperado)
+
+
+class Vigilar(unittest.TestCase):
+    def vigilar(self, *estados):
+        """Devuelve (código de salida, consultas hechas, salida)."""
+        filas = [e if isinstance(e, Exception) else dict(turno=e[0], actividad=e[1], motivos=["m"], rol="pedido",
+                 repo="o/r", numero=1, titulo="t", url="u") for e in estados]
+        with mock.patch.object(pr_estado, "uno", side_effect=filas) as uno, mock.patch("time.sleep"), \
+                mock.patch("sys.argv", ["x", "https://github.com/o/r/pull/1", "--vigilar"]), \
+                mock.patch("builtins.print") as salida:
+            return pr_estado.main(), uno.call_count, str(salida.call_args_list)
+
+    def test_avisa_solo_con_novedades(self):
+        falla = pr_estado.ErrorForja("sin red")
+        casos = [
+            ([("listo", 0), ("listo", 0), ("listo", 1)], 3), ([("tuyo", 0)], 1),
+            ([("listo", 0), ("tuyo", 0)], 2), ([("listo", 0), ("terminado", 0)], 2),
+            ([("otros", 0), ("listo", 0)], 2), ([("ci", 0), ("listo", 0), ("ci", 0), ("listo", 0), ("tuyo", 0)], 5),
+            ([("ci", 0), ("otros", 0), ("ci", 0), ("listo", 0)], 4),
+            ([("listo", 0)] + [falla] * 10 + [("listo", 1)], 12),
+        ]
+        for estados, consultas in casos:
+            with self.subTest(estados):
+                codigo, hechas, salida = self.vigilar(*estados)
+                self.assertEqual((codigo, hechas), (0, consultas))
+                self.assertIn("novedad", salida)
 
 
 class Version(unittest.TestCase):

@@ -12,6 +12,7 @@ Objetivo: llevar un PR hasta que solo falte la decisión de una persona. Fusiona
 5. **Junta los arreglos en un solo push** a la rama del PR, para no disparar la CI muchas veces.
 6. **Muestra juntas las respuestas a los comentarios** y pide una sola confirmación para publicarlas. El texto va en un archivo (`--input`), nunca armado dentro del comando.
 7. **Espera la CI** con `scripts/pr_estado.py <número> --esperar`, en segundo plano. Al volver, repite desde el paso 1.
-8. **Detente** cuando el turno sea `listo` u `otros`, o si el mismo problema vuelve tras dos intentos.
+8. **Vigila** cuando el turno sea `listo` u `otros`: deja `scripts/pr_estado.py <número> --vigilar` en segundo plano y entrega la respuesta. Al volver con una novedad, lee también los comentarios generales (`gh pr view <n> --comments` o `glab mr view <n> --comments`) y repite desde el paso 1. Si el PR terminó, avisa y no lo relances. Uno por PR, y solo mientras la sesión siga abierta: dilo.
+9. **Detente** si el mismo problema vuelve tras dos intentos o si falta una decisión de la persona.
 
-**Respuesta:** por PR, una línea con el turno y qué falta; luego qué arreglaste, qué descartaste y qué debe decidir la persona.
+**Respuesta:** por PR, una línea con el turno y qué falta; luego qué arreglaste, qué descartaste qué debe decidir la persona y si quedó vigilado.
