@@ -1,6 +1,8 @@
 ---
 name: principio-manos-y-criterio
-description: "Principio de Kurvis: manos y criterio. Usar cuando decides si algo va en un script o se deja al modelo, o cuando repites los mismos comandos."
+description: "Se usa solo desde kurvis-mode. Principio: manos y criterio. Usar cuando decides si algo va en un script o se deja al modelo, o cuando repites los mismos comandos."
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # Manos y criterio

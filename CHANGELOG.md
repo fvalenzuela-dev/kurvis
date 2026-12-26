@@ -6,6 +6,10 @@ Una sola versión para todas las skills. La vigente está en `harness/.claude-pl
 - **Segundo número** (0.**2**.0): algo nuevo, como un playbook, un principio, una skill o un script.
 - **Primer número** (**1**.0.0): cambia la forma de usarlo o los límites de autonomía. La 1.0.0 llega cuando esté probado en el día a día.
 
+## 0.8.0 (2026-12-26)
+
+- Los principios se usan solo desde `kurvis-mode`: ya no aparecen como comandos ni se cargan por su cuenta. Kurvis los lee como archivo.
+
 ## 0.7.0 (2026-12-26)
 
 - Cuando la vigilancia detecta que un PR o MR se fusionó, `cuidar-pr` vuelve a la rama principal y la actualiza. Si hay trabajo pendiente, no se mueve y avisa.

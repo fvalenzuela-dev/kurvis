@@ -1,6 +1,8 @@
 ---
 name: principio-avanzar-sin-bloquear
-description: "Principio de Kurvis: avanzar sin bloquear. Usar cuando estás por preguntar algo o por detenerte."
+description: "Se usa solo desde kurvis-mode. Principio: avanzar sin bloquear. Usar cuando estás por preguntar algo o por detenerte."
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # Avanzar sin bloquear

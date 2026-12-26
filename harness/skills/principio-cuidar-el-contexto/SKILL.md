@@ -1,6 +1,8 @@
 ---
 name: principio-cuidar-el-contexto
-description: "Principio de Kurvis: cuidar el contexto. Usar cuando hay mucho que leer o vas a delegar en un subagente."
+description: "Se usa solo desde kurvis-mode. Principio: cuidar el contexto. Usar cuando hay mucho que leer o vas a delegar en un subagente."
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # Cuidar el contexto

@@ -1,6 +1,8 @@
 ---
 name: principio-separar-hecho-de-supuesto
-description: "Principio de Kurvis: separar hecho de supuesto. Usar cuando entregas una conclusión, una cifra o una recomendación."
+description: "Se usa solo desde kurvis-mode. Principio: separar hecho de supuesto. Usar cuando entregas una conclusión, una cifra o una recomendación."
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # Separar hecho de supuesto
