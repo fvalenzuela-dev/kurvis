@@ -1,0 +1,12 @@
+{
+  "name": "kurvis",
+  "description": "Skills personales para resolver el día a día",
+  "owner": { "name": "fvalenzuela-dev" },
+  "plugins": [
+    {
+      "name": "kurvis",
+      "source": "./harness",
+      "description": "Kurvis: playbooks, principios y scripts para resolver el día a día de forma autónoma"
+    }
+  ]
+}
