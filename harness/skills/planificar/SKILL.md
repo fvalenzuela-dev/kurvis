@@ -1,10 +1,13 @@
 ---
 name: planificar
-description: Piensa una tarea antes de lanzarla. Averigua lo que ya existe, pregunta de a una solo lo que falta y entrega un plan corto, que queda como issue, como historia en Jira o en la conversación. Usar cuando la persona pida "un plan", "planifica X", "pensemos esto antes", o quiera dejar una tarea escrita como issue o historia.
-argument-hint: "[tarea que quieres pensar]"
+description: Se usa solo desde kurvis-mode. Piensa una tarea antes de lanzarla; averigua lo que ya existe, pregunta de a una y deja un plan corto como issue, historia en Jira o en la conversación.
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # Planificar
+
+Se usa solo desde `kurvis-mode`, que lee este archivo.
 
 Objetivo: un plan que se lea en un minuto y alcance para empezar. Aquí no se construye nada.
 

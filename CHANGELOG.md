@@ -8,7 +8,7 @@ Una sola versión para todas las skills. La vigente está en `harness/.claude-pl
 
 ## 0.5.0 (2026-12-26)
 
-- `planificar`: piensa una tarea antes de lanzarla. Mira lo que ya existe, pregunta de a una y deja un plan corto como issue, historia en Jira o en la conversación.
+- `planificar`: piensa una tarea antes de lanzarla. Mira lo que ya existe, pregunta de a una y deja un plan corto como issue, historia en Jira o en la conversación. Se usa solo desde Kurvis.
 
 ## 0.4.0 (2026-12-26)
 
