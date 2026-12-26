@@ -10,6 +10,7 @@ Una sola versión para todas las skills. La vigente está en `harness/.claude-pl
 
 - `sin-comentarios`: un revisor que no escribió el código borra los comentarios que sobran, y se corrige el código que los necesitaba. Adaptada de `no-comments`, de pstack.
 - `abrir-pr` la usa antes de abrir cada PR o MR que incluya código.
+- `configurar-repo` exige resolver los comentarios de revisión antes de fusionar.
 
 ## 0.3.0 (2026-12-26)
 

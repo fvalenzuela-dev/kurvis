@@ -14,6 +14,7 @@ Se usa solo desde `kurvis-mode`, que lee este archivo. El script está en esta m
 | Ajuste | Valor |
 | --- | --- |
 | Rama principal | solo por PR; sin push forzado ni borrado; sin excepciones para administradores |
+| Comentarios de revisión | hay que resolverlos todos antes de fusionar |
 | Aprobaciones | ninguna obligatoria: GitHub no deja aprobar un PR propio |
 | Rama al fusionar su PR | se borra en GitHub |
 | Formas de fusionar | rebase desactivado; las demás no se tocan |
