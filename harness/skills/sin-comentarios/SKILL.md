@@ -24,7 +24,7 @@ Deja el código de la rama sin comentarios de más. Sirve por sí sola o como pa
 ## Criterios
 
 - **Sobra:** lo que repite el código, los separadores, el código comentado y las excusas por un parche. Ante la duda, sobra.
-- **Se queda:** licencias; directivas que lee una herramienta (`#!`, `//go:build`); documentación de una API pública; el enlace a un ticket o norma que explica una restricción; y rarezas de algo externo que no controlamos, si las comprobaste en su código, documentación o comportamiento.
+- **Se queda:** licencias; directivas que lee una herramienta (`#!`, `//go:build`); documentación de una API pública, o la que exijan el proyecto o la skill del lenguaje; el enlace a un ticket o norma que explica una restricción; y rarezas de algo externo que no controlamos, si las comprobaste en su código, documentación o comportamiento.
 - **No se reescribe:** un comentario se borra o se conserva tal cual.
 - **Explica código propio confuso:** se borra y se señala qué aclarar con un nombre, un tipo o una función.
 - **Silenciadores** (`noqa`, `eslint-disable`, `ts-ignore`, `type: ignore`): si callan una regla que detecta errores reales, se quitan y se señala la causa por corregir. Si la regla es solo de estilo, se quedan.

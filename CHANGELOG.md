@@ -6,6 +6,11 @@ Una sola versión para todas las skills. La vigente está en `harness/.claude-pl
 - **Segundo número** (0.**2**.0): algo nuevo, como un playbook, un principio, una skill o un script.
 - **Primer número** (**1**.0.0): cambia la forma de usarlo o los límites de autonomía. La 1.0.0 llega cuando esté probado en el día a día.
 
+## 0.11.0 (2026-12-30)
+
+- `referencias/codigo.md`: reglas para escribir código (nombres en inglés y descriptivos, constantes con nombre, sin repetición). Mandan primero el proyecto, luego la skill del lenguaje y su convención oficial. La usan `construir`, `corregir` y `revisar`.
+- `sin-comentarios` conserva la documentación que exijan el proyecto o la skill del lenguaje.
+
 ## 0.10.0 (2026-12-30)
 
 - `en-simple`: responde de forma natural y sin tecnicismos, para quien no sabe de TI. Se mantiene durante la conversación.
