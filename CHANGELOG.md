@@ -6,6 +6,11 @@ Una sola versión para todas las skills. La vigente está en `harness/.claude-pl
 - **Segundo número** (0.**2**.0): algo nuevo, como un playbook, un principio, una skill o un script.
 - **Primer número** (**1**.0.0): cambia la forma de usarlo o los límites de autonomía. La 1.0.0 llega cuando esté probado en el día a día.
 
+## 0.10.0 (2026-12-30)
+
+- `en-simple`: responde de forma natural y sin tecnicismos, para quien no sabe de TI. Se mantiene durante la conversación.
+- `kurvis-mode` responde siempre así, salvo que la persona pida el detalle técnico.
+
 ## 0.9.0 (2026-12-26)
 
 - `referencias/seguridad.md`: qué comprobar al escribir o revisar código, al agregar dependencias y si aparece un secreto expuesto. La usan `construir`, `corregir`, `revisar` y `abrir-pr`.
