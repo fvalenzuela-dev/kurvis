@@ -9,6 +9,7 @@ Una sola versión para todas las skills. La vigente está en `harness/.claude-pl
 ## 0.10.0 (2026-12-30)
 
 - `en-simple`: responde de forma natural y sin tecnicismos, para quien no sabe de TI. Se mantiene durante la conversación.
+- `kurvis-mode` responde siempre así, salvo que la persona pida el detalle técnico.
 
 ## 0.9.0 (2026-12-26)
 
