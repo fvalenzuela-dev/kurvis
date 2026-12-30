@@ -17,6 +17,6 @@ Completa:
 - **Listo cuando:** la comprobación exacta.
 - **Devuelve:** resultado, evidencia (comando y salida, o archivo y línea) y pendientes, en un máximo de líneas.
 
-Si va a editar en paralelo con otros, dale su propio worktree. Si debe seguir un playbook, dale la ruta absoluta.
+Si va a editar en paralelo con otros, dale su propio worktree. Si debe seguir un playbook, dale la ruta absoluta. Si va a escribir o revisar código, dale también la de `codigo.md` y el nombre de la skill del lenguaje.
 
 Al recibirlo, revisa el cambio real, no solo el resumen.

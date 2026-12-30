@@ -69,6 +69,7 @@ Las rutas `playbooks/`, `referencias/`, `scripts/` y `../` parten de `${CLAUDE_S
 | `referencias/encargo.md` | vas a delegar en un subagente |
 | `referencias/tdd.md` | vas a corregir un error, o piden TDD, una prueba que falle o una de regresión |
 | `referencias/triaje-comentarios.md` | hay comentarios de revisión en un PR |
+| `referencias/codigo.md` | vas a escribir, corregir o revisar código |
 | `referencias/seguridad.md` | el cambio o lo que revisas toca datos de entrada, accesos, datos personales, secretos o dependencias |
 
 ## Autonomía
